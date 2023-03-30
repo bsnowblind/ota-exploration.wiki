@@ -13,7 +13,7 @@ The ota-exploration project is an umbrella to capture the efforts to produce mod
 ## TASKS
 - [x] Install Simplicity Studio 5.5 and Gecko SDK 4.2
 - [x] Create bootloader project, verify it builds.
-- [x] Create enhanced BT SOC empty project with OTA software component
+- [x] Create enhanced BT SOC empty project with OTA software component, verify it builds
 - [x] Push both projects to GitHub repository
 - [x] Update README and wiki
 - [ ] Take delivery of hardware
