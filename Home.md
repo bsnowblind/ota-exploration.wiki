@@ -28,4 +28,5 @@ The ota-exploration project is an umbrella to capture the efforts to produce mod
 Projects created, reasonably certain they are built correctly, will test on hardware as outlined above as soon as possible.  
 
 ## QUESTIONS & CAVEATS
+* The various SL application notes out on the ether refer to an "application area", which is presumably where the actual executable binary is in flash, and an effective partitioning between that and the "Slots", which is where the image is copied to.  I am somewhat unclear on how that is defined, but I'll study the linker script.
 
