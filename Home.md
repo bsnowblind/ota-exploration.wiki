@@ -16,16 +16,23 @@ The ota-exploration project is an umbrella to capture the efforts to produce mod
 - [x] Create enhanced BT SOC empty project with OTA software component, verify it builds
 - [x] Push both projects to GitHub repository
 - [x] Update README and wiki
+- [x] Install Gecko SDK 3.2 and create new projects
 - [x] Take delivery of hardware
-- [ ] Flash bootloader and application to target using Simplicity Commander (ensure to use .hex file when flashing so as to not accidentally overwrite the bootloader).  Ensure the BT stack is working correctly by checking visibility on the mobile app.  Also ensure that VCOM access to the BG220 console is working correctly.
-- [ ] In the application project, modify the device name on the Visual GATT editor, regenerate and rebuild.  Create the update image using the bgl scripts.
-- [ ] Follow the appropriate procedure to transfer the .gbl file to a mobile device.
-- [ ] Upload the new image to the BG220 using the EFR Connect app and confirm the device comes up with the new name.
+- [x] Flash bootloader and application to target using Simplicity Commander (ensure to use .hex file when flashing so as to not accidentally overwrite the bootloader).  Ensure the BT stack is working correctly by checking visibility on the mobile app.  Also ensure that VCOM access to the BG220 console is working correctly.
+- [x] In the application project, modify the device name on the Visual GATT editor, regenerate and rebuild.  Create the update image using the bgl scripts.
+- [x] Follow the appropriate procedure to transfer the .gbl file to a mobile device.
+- [x] Upload the new image to the BG220 using the EFR Connect app and confirm the device comes up with the new name.
 - [ ] Profit
 
 ## STATUS
 
-Projects created, reasonably certain they are built correctly, will test on hardware as outlined above as soon as possible.  
+Bootloader and a modified [^1] SOC Empty project are working as expected.
+Application assisted OTA using mobile app functioning correctly
+
+Bootloader is functioning correctly, as per the debugger and console.
+Application OTA code needs to be cleaned up to remove compiler warnings.
+Application OTA code needs to be modularized and abstracted better.
+Repository has been updated accordingly
 
 ## QUESTIONS
 * The various SL application notes out on the ether refer to an "application area", which is presumably where the actual executable binary is in flash, and an effective partitioning between that and the "Slots", which is where the image is copied to.  I am somewhat unclear on how that is defined, but I'll study the linker script.
@@ -37,3 +44,5 @@ Projects created, reasonably certain they are built correctly, will test on hard
 * The code as per the sample is not very well abstracted. Unclear if I should start fixing those issues or make the code a bit more modular.
 * There appear to be issues with the VCOM functionality.  I am able to use the device console from the IDE Tools, but doing a straight screen or minicom connection to the appropriate /dev/tty does not appear to work.
 * Unfortunately changing everything to use the v3.2 SDK took a bit of time.
+
+[^1]: As per lab
