@@ -16,7 +16,7 @@ The ota-exploration project is an umbrella to capture the efforts to produce mod
 - [x] Create enhanced BT SOC empty project with OTA software component, verify it builds
 - [x] Push both projects to GitHub repository
 - [x] Update README and wiki
-- [ ] Take delivery of hardware
+- [x] Take delivery of hardware
 - [ ] Flash bootloader and application to target using Simplicity Commander (ensure to use .hex file when flashing so as to not accidentally overwrite the bootloader).  Ensure the BT stack is working correctly by checking visibility on the mobile app.  Also ensure that VCOM access to the BG220 console is working correctly.
 - [ ] In the application project, modify the device name on the Visual GATT editor, regenerate and rebuild.  Create the update image using the bgl scripts.
 - [ ] Follow the appropriate procedure to transfer the .gbl file to a mobile device.
