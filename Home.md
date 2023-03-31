@@ -43,7 +43,7 @@ Repository has been updated accordingly.<br>
 * Online application notes suffer from some link rot.  The [lab manual](https://docs.silabs.com/bluetooth/3.2/lab-manuals/how-to-use-bootloaders-and-ota-in-your-project) for adding OTA BT SOC Empty points to a gatt_configuration.btconf file that does not exist.  Fortunately a suitable replacement was found at [this repo](https://github.com/SiliconLabs/bluetooth_applications/blob/master/ota_firmware_update_in_user_application/config/gatt_configuration.btconf)
 * There are issues with the create_bl_files.sh script.  It wants to use sh to run, but the script itself has bash syntax that breaks it. I've fixed it to use bash, since that's the default shell for the two UNIX variants Simplicity Commander runs on.
 * Presently the functionality is working as per the lab referenced above, but the sample code is throwing warnings about deprecated calls.
-* The code as per the sample is not very well abstracted. Unclear if I should start fixing those issues or make the code a bit more modular.
+* The code as per the sample is not very well abstracted. Unclear if I should start fixing the compiler warnings or redesign this aspect of the code.
 * There appear to be issues with the VCOM functionality.  I am able to use the device console from the IDE Tools, but doing a straight screen or minicom connection to the appropriate /dev/tty does not appear to work.
 * Unfortunately changing everything to use the v3.2 SDK took a bit of time.
 
