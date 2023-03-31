@@ -6,7 +6,8 @@ The ota-exploration project is an umbrella to capture the efforts to produce mod
 ## ROADMAP
 
 1. Create a single image internal storage bootloader project from the Simplicity examples.
-2. Create a project based on the BT SOC empty example, adding the "Application OTA" as a "software component".  This is a little bit of a misnomer, as it turns out that it forces the application code into a fairly rigid structure as to where to put the application code.  However, in theory, such a project, unmodified, will support OTA upgrades via the Blue Gecko mobile app out of the box.
+2. Create a project based on the BT SOC empty example, ~~adding the "Application OTA" as a "software component".  This is a little bit of a misnomer, as it turns out that it forces the application code into a fairly rigid structure as to where to put the application code.  However, in theory, such a project, unmodified, will support OTA upgrades via the Blue Gecko mobile app out of the box.~~
+1. Realize that the Gecko v3.2 SDK does not have OTA as a software component so the upload functionality needs to be added manually.
 1. Verify that (1) and (2) actually work on the hardware and that the device is properly advertising its characteristics and they are accessible via the mobile app.
 1. Verify that the OTA procedure works by making a small but perceptible change to the firmware code so that when the device resets it is evident that it's using the updated firmware.
 
@@ -26,13 +27,14 @@ The ota-exploration project is an umbrella to capture the efforts to produce mod
 
 ## STATUS
 
-Bootloader and a modified [^1] SOC Empty project are working as expected.
-Application assisted OTA using mobile app functioning correctly
+Bootloader and a modified<sup>1</sup> SOC Empty project are working as expected.<br>
+Application assisted OTA using mobile app functioning correctl.y<br>
+![IMG-3215 copy](https://user-images.githubusercontent.com/15188470/229030759-ddeb731f-96d9-4e46-bae1-bbe7d0018fc3.PNG)
 
-Bootloader is functioning correctly, as per the debugger and console.
-Application OTA code needs to be cleaned up to remove compiler warnings.
-Application OTA code needs to be modularized and abstracted better.
-Repository has been updated accordingly
+Bootloader is functioning correctly, as per the debugger and console.<br>
+Application OTA code needs to be cleaned up to remove compiler warnings.<br>
+Application OTA code needs to be modularized and abstracted better.<br>
+Repository has been updated accordingly.<br>
 
 ## QUESTIONS
 * The various SL application notes out on the ether refer to an "application area", which is presumably where the actual executable binary is in flash, and an effective partitioning between that and the "Slots", which is where the image is copied to.  I am somewhat unclear on how that is defined, but I'll study the linker script.
@@ -45,4 +47,4 @@ Repository has been updated accordingly
 * There appear to be issues with the VCOM functionality.  I am able to use the device console from the IDE Tools, but doing a straight screen or minicom connection to the appropriate /dev/tty does not appear to work.
 * Unfortunately changing everything to use the v3.2 SDK took a bit of time.
 
-[^1]: As per lab
+[1] : As per [this lab note](https://docs.silabs.com/bluetooth/3.2/lab-manuals/how-to-use-bootloaders-and-ota-in-your-project)
